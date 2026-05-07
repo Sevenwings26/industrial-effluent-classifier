@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  classifier-api:
+    build: .
+    container_name: sevenwings_effluent_api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=effluent_model.pkl
+      - SCALER_PATH=scaler.pkl
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      
